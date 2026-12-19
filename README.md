@@ -10,8 +10,8 @@ Gentoo ebuild repository for host-side tools that work with the
 | `dev-python/rmscene` | 0.6.1, 0.8.0 | Library for reading and writing v6 `.rm` notebook files |
 | `app-text/rmc` | 0.3.0, 0.3.1_pre20261122 | Convert `.rm` files to SVG/PDF/Markdown (PDF export needs Inkscape) |
 | `net-misc/rmapi` | 0.0.35 | CLI and shell for the reMarkable cloud (ddvk fork, built from source) |
-| `net-misc/rmfakecloud` | 0.0.32 | Self-hosted cloud replacement, with OpenRC and systemd services |
-| `x11-misc/remarkable-mouse` | 7.2.0 | Use the tablet as a mouse or pen tablet over SSH |
+| `net-misc/rmfakecloud` | 0.0.32, 0.0.33, 0.0.34 | Self-hosted cloud replacement, with OpenRC and systemd services |
+| `x11-misc/remarkable-mouse` | 7.2.0, 7.4.0 | Use the tablet as a mouse or pen tablet over SSH |
 | `media-video/restream` | 1.5.0 | Stream the tablet screen to an ffplay window |
 | `app-misc/rmirro` | 0_pre20261123 | Two-way sync between the tablet and a local folder, without the cloud |
 | `app-misc/remanager` | 2.0.1 | Desktop app for installing and managing tablet mods via Vellum (all models incl. Paper Pro) |
@@ -25,7 +25,7 @@ Gentoo ebuild repository for host-side tools that work with the
 | `dev-python/pylibrm-lines` | 1.3.6 | Library that renders `.rm` pages to images, text and Markdown, through librm_lines |
 | `dev-python/rm-lines-sys` | 1.4.10 | librm_lines, a C++ `.rm` reader and renderer, with its ctypes bindings |
 | `dev-python/rm-api` | 1.3.4 | Python library for the reMarkable cloud and rmfakecloud |
-| `app-text/remarks` | 0.3.10_p20261126 | Extract highlights and handwriting from notebooks to Markdown and annotated PDF (amd64 only) |
+| `app-text/remarks` | 0.3.10_p20261126, 0.3.10_p20261203 | Extract highlights and handwriting from notebooks to Markdown and annotated PDF (amd64 only) |
 | `app-misc/remarkable-mcp` | 2.1.0 | MCP server so AI assistants can read, search and OCR tablet documents (amd64 only) |
 | `app-office/ephemeris` | 1.8.1 | Daily planner PDFs from ICS calendars (amd64 only) |
 | `app-text/goosepaper` | 0.8.1 | Build daily newspapers from RSS/Wikipedia and send them to the tablet (amd64 only) |
@@ -38,7 +38,7 @@ Gentoo ebuild repository for host-side tools that work with the
 | `dev-python/remarkable-update-fuse` | 1.4.3 | Mount OS update images with FUSE (`rmufuse`) |
 | `dev-python/pymupdf` | 1.28.2 | PyMuPDF, built against the system MuPDF (amd64 only) |
 | `dev-python/ext4`, `dev-python/libconf`, `dev-python/fuse-python` | | Dependencies of the above |
-| `dev-python/mcp`, `dev-python/mcp-types`, `dev-python/pipcl` | 2.3.0, 2.3.0, 13 | Dependencies of remarkable-mcp and PyMuPDF |
+| `dev-python/mcp`, `dev-python/mcp-types`, `dev-python/pipcl` | 2.3.0 and 2.4.0, 2.3.0 and 2.4.0, 13 | Dependencies of remarkable-mcp and PyMuPDF |
 | `app-misc/remarkable-meta` | 0 | Meta package that pulls in the tools above by USE flag |
 | `acct-{user,group}/rmfakecloud` | 0 | Service account for rmfakecloud |
 
@@ -171,9 +171,11 @@ bundled `lz4` to the tablet makes the transfer faster:
 **remarkable-mouse** (`x11-misc/remarkable-mouse`) turns the tablet into a
 pointing device. It reads pen events over SSH. By default it moves the mouse
 pointer, mapping the tablet onto a monitor (`--monitor`, `--orientation`,
-`--region` to pick an area). With `--evdev` it creates a virtual Linux tablet
-device with pressure instead, for drawing programs. It does not work on
-Wayland; use remarkable-tablet-driver there.
+`--region` to pick an area). With `--pressure` (`--evdev` before 7.3) it
+creates a virtual Linux tablet device with pressure instead, for drawing
+programs; from 7.4.0 a libwacom description is installed too, so GNOME
+lists it under Settings > Wacom Tablet. It does not work on Wayland; use
+remarkable-tablet-driver there.
 
 **remarkable-tablet-driver** (`x11-misc/remarkable-tablet-driver`) does the
 same job as a C++ program built on libssh. It creates a virtual pen tablet
@@ -478,7 +480,7 @@ installs over.
   imports (parsita, numpy, markupsafe).
 * **remarkable-mcp** drops `ebooklib` from its requirements; 2.1.0 never
   imports it.
-* **mcp** 2.3.0 is here because ::guru only has 1.x, which
+* **mcp** 2.x is here because ::guru only has 1.x, which
   remarkable-mcp can't use. Nothing in ::gentoo or ::guru depends on
   `dev-python/mcp`, so the newer version in this overlay replaces
   ::guru's without breaking anything. Its tests are restricted (they need
